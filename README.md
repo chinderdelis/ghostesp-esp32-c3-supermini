@@ -10,9 +10,6 @@ flasher. It is not affiliated with or endorsed by GhostESP-Revival or Espressif.
 - Upstream project: <https://github.com/GhostESP-Revival/GhostESP>
 - Documentation: <https://docs.ghostesp.net>
 - Web flasher: <https://ghostesp-c3-supermini.pages.dev>
-- Upstream pull requests: [#460](https://github.com/GhostESP-Revival/GhostESP/pull/460) and
-  [#461](https://github.com/GhostESP-Revival/GhostESP/pull/461) (merged),
-  [#463](https://github.com/GhostESP-Revival/GhostESP/pull/463) (OLED, open)
 
 ![ESP32-C3 Super Mini with OLED](docs/images/oled.jpg)
 
