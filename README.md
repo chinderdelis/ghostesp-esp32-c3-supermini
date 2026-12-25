@@ -123,6 +123,8 @@ GPL-3.0, the same as GhostESP. See `LICENSE` and `NOTICE.md`.
 - everyone listed in the [upstream credits](https://github.com/GhostESP-Revival/GhostESP#credits);
 - [ESP Web Tools](https://github.com/esphome/esp-web-tools), used by the web flasher.
 
+ESP32-C3 SuperMini build by [Antonino Albanese (chinderdelis)](https://github.com/chinderdelis).
+
 ---
 
 ## Italiano
