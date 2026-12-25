@@ -14,6 +14,8 @@ the fixes, on an older upstream commit or before the release images.
 | Ghost animation on the screen | tested | - |
 | Installation from the web flasher (served locally) | tested | tested |
 
+The published web flasher (https://ghostesp-c3-supermini.pages.dev) was also tried and works.
+
 ## Earlier builds
 
 | Feature | OLED | Without screen |

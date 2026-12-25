@@ -2,6 +2,7 @@
 
 ## Stato attuale
 2026-12-25: pubblicati il repository, la release `v2.2.3-pre4+c3supermini.1` e il flasher web.
+Il flasher pubblicato funziona (provato dal proprietario).
 Le due schede sono provate con le immagini della release (`docs/tested-features.md`). La pull
 request #463 (display OLED) in GhostESP è aperta.
 
