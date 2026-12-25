@@ -41,7 +41,7 @@ The rest of GhostESP's features are built from upstream as they are.
 - An ESP32-C3 Super Mini (4 MB flash) and a USB data cable;
 - for the web flasher: Chrome or Edge on a computer;
 - for the command line: [esptool](https://github.com/espressif/esptool) 5 or later;
-- to build from source: Linux, `git`, Python 3 and ESP-IDF v6.1.
+- to build from source: Linux, `git`, Python 3, CMake, Ninja and ESP-IDF v6.1.
 
 ## Installation
 
@@ -69,6 +69,7 @@ esptool --chip esp32c3 -p /dev/ttyACM0 write-flash 0x0 supermini-oled-FULL.bin
 ```sh
 git clone -b v6.1 --depth 1 --recursive https://github.com/espressif/esp-idf.git ~/esp-idf
 ~/esp-idf/install.sh esp32c3
+# CMake and Ninja must be installed too (for example: sudo apt install cmake ninja-build)
 
 git clone https://github.com/chinderdelis/ghostesp-esp32-c3-supermini.git
 cd ghostesp-esp32-c3-supermini
@@ -76,6 +77,9 @@ cd ghostesp-esp32-c3-supermini
 ./scripts/build.sh oled     # or: plain. Binaries and checksums in dist/
 ./scripts/flash.sh oled     # write the merged image
 ```
+
+`flash.sh` needs `esptool` on the path: install it with `pip install esptool`, or load the
+ESP-IDF environment first with `. ~/esp-idf/export.sh`.
 
 `IDF_PATH` (default `~/esp-idf`) and `PORT` (default `/dev/ttyACM0`) can be overridden.
 

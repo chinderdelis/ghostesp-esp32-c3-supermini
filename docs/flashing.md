@@ -44,6 +44,8 @@ Flash settings: mode `dio`, size 4 MB, frequency 80 MHz.
 
 ## Restore
 
+Restoring a backup with this command was not tried while preparing this repository.
+
 ```sh
 esptool -p /dev/ttyACM0 write-flash 0 supermini-backup.bin
 ```
