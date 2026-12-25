@@ -1,0 +1,51 @@
+From f1458d8f2018b48f7483075911880ecb5e62c391 Mon Sep 17 00:00:00 2001
+From: chinderdelis <62119203+chinderdelis@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 16:35:19 +0100
+Subject: [PATCH 2/3] fix(display): keep the ghost and spiral animations inside
+ short screens
+
+---
+ main/managers/status_display_animations/anim_ghost.c  | 7 +++++++
+ main/managers/status_display_animations/anim_spiral.c | 8 ++++++++
+ 2 files changed, 15 insertions(+)
+
+diff --git a/main/managers/status_display_animations/anim_ghost.c b/main/managers/status_display_animations/anim_ghost.c
+index 43e0639ef..1c7f8c9bf 100644
+--- a/main/managers/status_display_animations/anim_ghost.c
++++ b/main/managers/status_display_animations/anim_ghost.c
+@@ -63,6 +63,13 @@ void status_anim_ghost_step(TickType_t now, int frame, const StatusAnimGfx *gfx)
+     int y_offset = tri - 8;
+     if (y_offset < -6) y_offset = -6;
+     if (y_offset > 6) y_offset = 6;
++    // Short panels: centre the ghost and shrink the bobbing so it stays on screen
++    int margin = gfx->height - GHOST_H;
++    if (margin >= 0 && margin < 12) {
++        base_y = margin / 2;
++        if (y_offset < -base_y) y_offset = -base_y;
++        if (y_offset > base_y) y_offset = base_y;
++    }
+     int y = base_y + y_offset;
+ 
+     status_anim_draw_image(gfx, &s_ghost_image, s_ghost_x, y, flip);
+diff --git a/main/managers/status_display_animations/anim_spiral.c b/main/managers/status_display_animations/anim_spiral.c
+index a60ed7d32..0722aabf7 100644
+--- a/main/managers/status_display_animations/anim_spiral.c
++++ b/main/managers/status_display_animations/anim_spiral.c
+@@ -33,6 +33,14 @@ void status_anim_spiral_step(TickType_t now, int frame, const StatusAnimGfx *gfx
+     // Spiral parameters
+     float spiral_tightness = 0.25f; // How tight the spiral is (lower = tighter, higher = wider)
+     int spiral_thickness = 3; // Thickness of the spiral line
++
++    // Short panels: keep the whole spiral inside the height, with a thinner
++    // line and tighter turns so they stay distinct
++    if (gfx->height < 64) {
++        spiral_thickness = 1;
++        spiral_tightness = 0.6f;
++        max_radius = center_y - spiral_thickness;
++    }
+     
+     // Rotate the unit vector incrementally instead of calling sin/cos per radius
+     // (identical math: angle(r) = frame*rotation_speed + r*tightness)
+-- 
+2.43.0
+

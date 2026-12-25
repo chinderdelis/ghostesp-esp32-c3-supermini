@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhostESP web flasher for ESP32-C3 Super Mini</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; background: #111; color: #eee; }
+  a { color: #9cf; }
+  section { border: 1px solid #444; border-radius: 8px; padding: 0 1rem 1rem; margin: 1rem 0; }
+  img { max-width: 14rem; border-radius: 8px; }
+  button { font: inherit; padding: .5rem 1rem; cursor: pointer; }
+  .warn { border-color: #c90; }
+</style>
+</head>
+<body>
+<h1>GhostESP for ESP32-C3 Super Mini</h1>
+<p>Web flasher for version <strong>v2.2.3-pre4+c3supermini.1</strong>. Unofficial community build of
+<a href="https://github.com/GhostESP-Revival/GhostESP">GhostESP</a>, not affiliated with or endorsed by
+GhostESP-Revival or Espressif.</p>
+
+<section class="warn">
+<h2>Before you start</h2>
+<ul>
+  <li>Use Chrome or Edge on a computer. Other browsers and phones cannot open the USB port.</li>
+  <li>Writing replaces the firmware and erases the saved settings. <a href="https://github.com/chinderdelis/ghostesp-esp32-c3-supermini/blob/main/docs/flashing.md">Make a backup first</a> if you want to go back.</li>
+  <li>The two boards use the same chip, so the page cannot tell them apart. Pick yours.</li>
+  <li>If the port does not appear: hold BOOT, press and release RST, then release BOOT.</li>
+</ul>
+</section>
+
+<section>
+<h2>Super Mini with 0.42" OLED</h2>
+<img src="oled.jpg" alt="ESP32-C3 Super Mini with OLED running GhostESP">
+<p><esp-web-install-button manifest="firmware/manifest-oled.json">
+  <button slot="activate">Install for the OLED board</button>
+  <span slot="unsupported">This browser cannot flash. Use Chrome or Edge on a computer.</span>
+  <span slot="not-allowed">Open this page over HTTPS.</span>
+</esp-web-install-button></p>
+</section>
+
+<section>
+<h2>Super Mini without screen</h2>
+<p><esp-web-install-button manifest="firmware/manifest-plain.json">
+  <button slot="activate">Install for the board without screen</button>
+  <span slot="unsupported">This browser cannot flash. Use Chrome or Edge on a computer.</span>
+  <span slot="not-allowed">Open this page over HTTPS.</span>
+</esp-web-install-button></p>
+</section>
+
+<h2>After installing</h2>
+<p>Join the Wi-Fi network <code>GhostNet</code> (default password <code>GhostNet</code>; change it if others are
+nearby) and open <a href="http://192.168.4.1">http://192.168.4.1</a>.</p>
+<p>Scan or test only networks and devices you own or are authorised to test.</p>
+<p>Source, patches and license (GPL-3.0):
+<a href="https://github.com/chinderdelis/ghostesp-esp32-c3-supermini">github.com/chinderdelis/ghostesp-esp32-c3-supermini</a></p>
+</body>
+</html>

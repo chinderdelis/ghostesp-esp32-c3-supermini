@@ -1,0 +1,11 @@
+{
+  "name": "GhostESP for ESP32-C3 Super Mini with OLED",
+  "version": "v2.2.3-pre4+c3supermini.1",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C3",
+      "parts": [{ "path": "supermini-oled-FULL.bin", "offset": 0 }]
+    }
+  ]
+}
